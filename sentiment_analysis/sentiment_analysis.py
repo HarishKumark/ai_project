@@ -16,8 +16,53 @@ class Analyzer:
 
         self.messages = [
             {
-                'role': 'system',
-                'content': ''' Classify the sentiment of the text as postivie or negative'''
+                "role": "system",
+                        "content": """
+                        You are a sentiment analysis expert.
+
+                        Classify the sentiment of the user's text
+                        into one of the following categories:
+
+                        - positive
+                        - negative
+                        - neutral
+                        - mixed
+
+                        Return only the sentiment label.
+                        Do not provide explanations.
+                        """
+            },
+            {
+                "role": "user",
+                        "content": "The food was amazing."
+            },
+            {
+                "role": "assistant",
+                        "content": "positive"
+            },
+            {
+                "role": "user",
+                        "content": "The customer service was terrible."
+            },
+            {
+                "role": "assistant",
+                        "content": "negative"
+            },
+            {
+                "role": "user",
+                        "content": "The shop opens at 9 am."
+            },
+            {
+                "role": "assistant",
+                        "content": "neutral"
+            },
+            {
+                "role": "user",
+                        "content": "The food was great but the service was slow."
+            },
+            {
+                "role": "assistant",
+                        "content": "mixed"
             }
         ]
 
@@ -36,8 +81,26 @@ class Analyzer:
 
 def main():
     analyzer = Analyzer()
-    sentiment = analyzer.sentiment_analysis('good food')
-    print(sentiment)
+    examples = [
+        "Good food",
+        "Terrible customer service",
+        "The train leaves at 10 am",
+        "Excellent product and fast delivery",
+        "I will never buy this product again",
+        "The food was delicious but overpriced",
+        "The meeting is scheduled for Monday",
+        "I absolutely love this application",
+        "The application keeps crashing",
+        "Great, another software bug. Just what I needed!"
+    ]
+
+    for text in examples:
+
+        sentiment = analyzer.sentiment_analysis(text)
+
+        print(f"Text      : {text}")
+        print(f"Sentiment : {sentiment}")
+        print("-" * 60)
 
 
 if __name__ == "__main__":
