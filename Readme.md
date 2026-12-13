@@ -8,8 +8,8 @@ The goal is to build practical AI engineering skills through implementation, exp
 
 | # | Project | Key concepts | Status |
 |---|---|---|---|
-| 01 | [Chatbot](chat_bot/) | Streaming, tokens, context management | In progress |
-| 02 | [Classifier](sentiment_analysis/) | Sentiment analysis, zero-shot classification, NLI | In progress |
+| 01 | [Chatbot](chat_bot/) | Streaming, tokens, context management | Completed |
+| 02 | [Classifier](sentiment_analysis/) | Sentiment analysis, zero-shot classification, NLI | Completed |
 | 03 | Embeddings | Vector representations, cosine similarity, semantic search | Planned |
 | 04 | RAG | PDF processing, chunking, ChromaDB, source citations | Planned |
 | 05 | Agent | LangChain, tool calling, Tavily | Planned |
