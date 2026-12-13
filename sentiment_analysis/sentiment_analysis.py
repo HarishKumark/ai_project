@@ -6,11 +6,12 @@ from transformers import pipeline
 
 dotenv.load_dotenv()
 GROQ_API_KEY = os.getenv('GROQ_API_KEY')
-print(f"api value = {GROQ_API_KEY} ")
 
 
 class Analyzer:
     def __init__(self):
+        self.classifier = pipeline(
+            'zero-shot-classification', model='typeform/distilbert-base-uncased-mnli')
 
         self.llm = OpenAI(api_key=GROQ_API_KEY,
                           base_url='https://api.groq.com/openai/v1')
@@ -68,16 +69,20 @@ class Analyzer:
         ]
 
     def sentiment_analysis(self, text):
+        labels = ['postivie', 'negative', 'neutral']
 
-        response = self.llm.chat.completions.create(
-            model="openai/gpt-oss-20b",
-            temperature=0.1,
-            messages=[
-                *self.messages,
-                {'role': 'user', 'content': text}
-            ])
+        result = self.classifier(text, candidate_labels=labels)
 
-        return response.choices[0].message.content
+        # response = self.llm.chat.completions.create(
+        #     model="openai/gpt-oss-20b",
+        #     temperature=0.1,
+        #     messages=[
+        #         *self.messages,
+        #         {'role': 'user', 'content': text}
+        #     ])
+
+        # return response.choices[0].message.content
+        return result
 
 
 def main():
