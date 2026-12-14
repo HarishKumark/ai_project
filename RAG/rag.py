@@ -112,11 +112,21 @@ def main():
             user_input, k=3)
 
         parts = []
-        for i, (doc, score) in enumerate(retrieved_chunks):
-            parts.append(
-                f'[source {i+1} | Page {doc.metadata.get('page', '?')} | Retrival Score {score:.3f} \n {doc.page_content}]')
 
-        context = '\n\n ---- \n\n'.join(parts)
+        for i, (doc, distance) in enumerate(retrieved_chunks):
+
+            source = doc.metadata.get("source", "Unknown")
+            page = doc.metadata.get("page", "?")
+
+            parts.append(
+                f"[Source {i + 1}]\n"
+                f"Document: {source}\n"
+                f"Page: {page}\n"
+                f"Cosine distance: {distance:.3f}\n"
+                f"Content:\n{doc.page_content}"
+            )
+
+        context = "\n\n---\n\n".join(parts)
 
         # print(context)
         res = llmMthd(user_input, context)
