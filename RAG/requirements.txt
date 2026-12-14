@@ -1,0 +1,18 @@
+# LangChain and LCEL
+langchain
+langchain-community
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+
+# PDF processing
+pypdf
+
+# Embeddings and vector storage
+sentence-transformers
+chromadb
+
+# Groq integration
+openai
+python-dotenv
+tiktoken
