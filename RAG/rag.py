@@ -102,11 +102,15 @@ def main():
     all_docs = vectorStore.get()
 
     while True:
-        user_input = input("Ask something: (q for quit)").strip().lower()
+        user_input = input("\nAsk a question (q to quit): ").strip()
 
-        if (user_input == 'q'):
-            print('Have Fun!!!! See you later')
+        if user_input.lower() == "q":
+            print("Have fun! See you later.")
             break
+
+        if not user_input:
+            print("Please enter a valid question.")
+            continue
 
         retrieved_chunks = vectorStore.similarity_search_with_score(
             user_input, k=3)
